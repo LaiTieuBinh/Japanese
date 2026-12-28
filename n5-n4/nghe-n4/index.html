@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" data-kho="nghe-n4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nghe N4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nghe.css">
+</head>
+<body>
+<div class="app">
+  <section class="left" aria-label="Video">
+    <div class="pick"><select id="bai" aria-label="Chọn bài nghe"></select><button id="del" hidden>Xóa khỏi danh sách</button></div>
+    <div class="screen"><div id="yt"></div></div>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <div class="ctl">
+      <button id="big" class="main" aria-pressed="false">⤢ Phóng to</button>
+      <button id="again">↺ Nghe lại câu này</button>
+      <label>Tốc độ <select id="rate"><option value="0.75">0,75</option><option value="0.85">0,85</option><option value="1" selected>1</option><option value="1.25">1,25</option></select></label>
+      <label><input type="checkbox" id="hold" checked> Dừng trước khi hiện đáp án</label>
+    </div>
+    <form class="add" id="add"><input id="link" type="text" inputmode="url" placeholder="Dán link YouTube khác" aria-label="Link YouTube"><button class="main">Mở video</button></form>
+  </section>
+  <section class="right">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-q" aria-controls="body">Câu hỏi</button>
+      <button role="tab" id="t-s" aria-controls="body">Script</button>
+    </div>
+    <div class="mon" id="mon"></div>
+    <div class="body" id="body" role="tabpanel" tabindex="-1"></div>
+  </section>
+</div>
+<script src="bai.js"></script>
+<script src="../nghe.js"></script>
+</body>
+</html>

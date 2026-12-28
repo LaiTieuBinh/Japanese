@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiếng Nhật N5-N4</title>
+<meta name="description" content="Học tiếng Nhật N5-N4 theo Minna no Nihongo: từ vựng, ngữ pháp và luyện nói trong một trang.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2a63'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e2412f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0eb,#0d1126);--ink:light-dark(#1b1e30,#eef0fa);--mute:light-dark(#5f647a,#a7acc6);--line:light-dark(#dcd7cc,#2a3156);--card:light-dark(#fff,#181d3a);--indigo:#1f2a63;--red:#e2412f}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 'Be Vietnam Pro',system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+/* Hàng 1: trình độ */
+.levels{flex:none;display:flex;gap:6px;background:var(--indigo);padding:8px 14px 0}
+.levels a{color:#d6dbf5;font-weight:800;padding:8px 20px;min-height:42px;border-radius:12px 12px 0 0}
+.levels a[aria-current]{background:var(--card);color:var(--ink)}
+/* Hàng 2: ba tab nhỏ */
+.tabs{flex:none;display:flex;gap:4px;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
+@media(max-width:520px){.tabs{padding:0}.tabs a{flex:1;padding:0 6px}}
+/* Nội dung */
+main{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* visibility thay cho display:none để giữ nguyên vị trí thẻ đang xem */
+iframe[hidden]{display:block;visibility:hidden}
+</style>
+</head>
+<body>
+<nav class="levels" id="levels" aria-label="Trình độ"></nav>
+<nav class="tabs" id="tabs" aria-label="Nội dung học"></nav>
+<main id="main"></main>
+
+<script>
+/* Ba trang gốc được nhúng trực tiếp: sửa trang gốc là trang này tự cập nhật theo.
+   Muốn thêm trình độ (ví dụ N3): thêm một mục vào LEVELS, id của tab không được trùng nhau. */
+const LEVELS = [
+  { name: 'N5-N4', tabs: [
+    { id: 'tu-vung',  name: 'Từ vựng',   repo: 'minna-tu-vung-26-50' },
+    { id: 'ngu-phap', name: 'Ngữ pháp',  repo: 'minna-ngu-phap-1-50' },
+    { id: 'luyen-noi', name: 'Luyện nói', repo: 'luyen-noi-viet-nhat' }
+  ]}
+];
+// ?local: dùng các thư mục cạnh bên khi chạy thử trên máy
+const BASE = /\.github\.io$/.test(location.hostname) || location.search === '?local' ? '../' : 'https://laitieubinh.github.io/';
+const $ = id => document.getElementById(id);
+const all = LEVELS.flatMap(l => l.tabs.map(t => ({ ...t, level: l })));
+const frames = {}, media = {};
+let current = null;
+
+// Địa chỉ dạng #tu-vung/b5-game = tab "tu-vung", bên trong đang mở "#b5-game"
+function parse() {
+  const [, id, inner] = location.hash.match(/^#([^/]*)\/?(.*)$/) || [];
+  const tab = all.find(t => t.id === id);
+  return { tab: tab || all[0], inner: tab ? inner : '' };
+}
+const innerHash = id => { try { return frames[id].contentWindow.location.hash.slice(1) } catch (e) { return '' } };
+
+// Ghi bài đang mở lên thanh địa chỉ để tải lại hoặc gửi link vẫn đúng chỗ
+function syncAddress() {
+  const h = innerHash(current.id);
+  history.replaceState(null, '', '#' + current.id + (h ? '/' + h : ''));
+}
+
+function createFrame(tab, inner) {
+  const f = document.createElement('iframe');
+  f.title = tab.name;
+  f.allow = 'autoplay';
+  f.src = BASE + tab.repo + '/' + (inner ? '#' + inner : '');
+  f.onload = () => { try {
+    const w = f.contentWindow;
+    w.addEventListener('hashchange', () => { if (current.id === tab.id) syncAddress() });
+    // Ghi nhớ âm thanh đang phát để dừng khi chuyển tab
+    const play = w.HTMLMediaElement.prototype.play;
+    w.HTMLMediaElement.prototype.play = function () { media[tab.id] = this; return play.call(this) };
+  } catch (e) { /* khác tên miền khi mở thử trên máy: bỏ qua */ } };
+  $('main').append(f);
+  return f;
+}
+
+function silence(id) {
+  if (media[id]) media[id].pause();
+  try { frames[id].contentWindow.speechSynthesis.cancel() } catch (e) {}
+}
+
+function show() {
+  const { tab, inner } = parse();
+  if (current && current.id !== tab.id) silence(current.id);
+  current = tab;
+  if (!frames[tab.id]) frames[tab.id] = createFrame(tab, inner);   // chỉ tải khi mở lần đầu
+  else if (inner && inner !== innerHash(tab.id)) { try { frames[tab.id].contentWindow.location.hash = inner } catch (e) {} }
+  else syncAddress();
+  for (const id in frames) frames[id].hidden = id !== tab.id;
+
+  $('levels').innerHTML = LEVELS.map(l => `<a href="#${l.tabs[0].id}"${l === tab.level ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
+  $('tabs').innerHTML = tab.level.tabs.map(t => `<a href="#${t.id}"${t.id === tab.id ? ' aria-current="page"' : ''}>${t.name}</a>`).join('');
+  document.title = tab.name + ' · Tiếng Nhật ' + tab.level.name;
+}
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngữ pháp Minna no Nihongo 1–50</title>
+<meta name="claude:search" content="Sổ tay ngữ pháp 50 bài giáo trình Minna no Nihongo sơ cấp I và II, giải thích bằng tiếng Việt. Chọn số bài để xem các mẫu câu, cách chia, giải thích dễ hiểu, câu ví dụ và tranh minh hoạ hội thoại; có đánh dấu bài đã học. Giống một cuốn sách ngữ pháp tiếng Nhật N5–N4 dạng trang web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14110f);--ink:light-dark(#1c1a18,#f3eee6);--mut:light-dark(#5d5750,#b8b0a5);--shu:light-dark(#d23a1e,#ff6a48);--ai:light-dark(#1d4e6b,#7cc0e4);--pane:light-dark(#f4efe6,#221d19);--line:light-dark(#e2dacd,#3a322b);--paper:light-dark(#fff,#1c1815);--ok:light-dark(#2e7d4f,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.jp,h1,h2,h3{font-family:"Zen Maru Gothic","Be Vietnam Pro",sans-serif}
+h1,h2,h3{line-height:1.1;margin:0}
+svg text{font-family:"Zen Maru Gothic",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--shu);color:#fff}
+header .in{max-width:1240px;margin:0 auto;padding:22px 18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(26px,3.6vw,36px);font-weight:900}
+header h1 a{text-decoration:none}
+header p{margin:0;opacity:.92}
+</style>
+<header><div class="in"><h1><a href="#">Ngữ pháp みんなの日本語</a></h1><p>50 bài · Sơ cấp Ⅰ (1–25) & Sơ cấp Ⅱ (26–50) · <span id="prog">0</span>/50 bài đã học</p></div></header>
+
+<style>
+.app{max-width:1240px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px}
+aside{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:18px 0}
+aside h3{font-size:14px;color:var(--mut);font-weight:600;margin:12px 0 8px;font-family:"Be Vietnam Pro"}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.nums a{display:grid;place-items:center;height:40px;border-radius:10px;background:var(--pane);text-decoration:none;font-weight:700;font-family:"Zen Maru Gothic";border:2px solid transparent;position:relative}
+.nums a:hover{border-color:var(--line)}
+.nums a.on{background:var(--shu);color:#fff}
+.nums a.done::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.nums a.on.done::after{background:#fff}
+main{padding:24px 0 60px}
+@media(max-width:860px){.app{grid-template-columns:1fr;gap:0}aside{position:static;max-height:none;padding:12px 0 0}.nums{grid-template-columns:repeat(10,minmax(0,1fr))}.nums a{height:36px;font-size:14px}}
+@media(max-width:420px){.nums{grid-template-columns:repeat(7,minmax(0,1fr))}}
+</style>
+<div class="app">
+<aside aria-label="Chọn bài">
+ <h3>Sơ cấp Ⅰ</h3><div class="nums" id="n1"></div>
+ <h3>Sơ cấp Ⅱ</h3><div class="nums" id="n2"></div>
+</aside>
+
+<style>
+.home h2{font-size:clamp(32px,4.6vw,48px);font-weight:900}
+.home .lead{max-width:40em;font-size:17px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.cards a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cards a:hover{border-color:var(--shu)}
+.cards b{font:900 22px "Zen Maru Gothic";color:var(--shu);margin-inline-end:8px}
+.cards span{font-weight:600}
+.cards small{display:block;color:var(--mut);font-family:"Zen Maru Gothic";font-size:14px;margin-top:4px}
+.cards .done b::after{content:" ✓";color:var(--ok);font-size:16px}
+.lesson .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;border-bottom:3px solid var(--shu);padding-bottom:14px}
+.lesson .top small{color:var(--mut);font-family:"Zen Maru Gothic"}
+.lesson h2{font-size:clamp(30px,4.4vw,46px);font-weight:900}
+.mark{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ok);background:transparent;color:var(--ok);font-weight:700}
+.mark[aria-pressed=true]{background:var(--ok);color:var(--bg)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.toc a{text-decoration:none;background:var(--pane);border-radius:999px;padding:6px 12px;font-family:"Zen Maru Gothic";font-weight:700;font-size:15px}
+.pat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.pat svg{width:100%;height:auto;border-radius:16px;display:block}
+.pat h3{font-size:clamp(22px,2.8vw,28px);color:var(--shu);font-weight:900}
+.pat .m{font-weight:700;color:var(--ai);margin:6px 0 12px}
+.f{background:var(--pane);border-radius:12px;padding:10px 14px;font-family:"Zen Maru Gothic";font-size:17px;font-weight:700;border-inline-start:4px solid var(--ai)}
+.f span{display:block;font:600 13px "Be Vietnam Pro";color:var(--mut)}
+.d{margin:12px 0}
+.ex{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ex li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.ex .jp{display:block;font-size:18px;font-weight:700}
+.ex .vi{color:var(--mut);font-size:15px}
+.tip{margin-top:12px;font-size:15px;background:light-dark(#fff3e6,#2a1f17);border-radius:12px;padding:10px 14px}
+@media(max-width:760px){.pat{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.pn a{text-decoration:none;min-height:44px;display:flex;align-items:center;padding:8px 16px;border-radius:12px;background:var(--pane);font-weight:700}
+.pn a:hover{background:var(--line)}
+.note{color:var(--mut);font-size:14px;margin-top:28px}
+</style>
+<main id="view" aria-live="polite"><p>Đang tải nội dung…</p></main>
+</div>
+
+<script src="lessons-a.js"></script>
+<script src="lessons-b.js"></script>
+<script src="lessons-c.js"></script>
+<script src="lessons-d.js"></script>
+<script src="lessons-e.js"></script>
+<script>
+{
+const L=(window.L||[]).slice().sort((a,b)=>a.n-b.n);
+const byN=Object.fromEntries(L.map(x=>[x.n,x]));
+const view=document.getElementById('view');
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('minna-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('minna-done',JSON.stringify([...done]))}catch(e){}};
+
+const BG=['#dfeef6','#fdf1e2','#eaf3e6','#e7eef7','#f6ece4','#efe9f6','#f9eef0','#e9f1ea'];
+const CLO=['#2f6f8f','#f2b33d','#555','#8a5bb5','#3d8b5a','#d27a3a'];
+const HAIR=['#3a2a22','#20160f','#888','#6b3e1f'];
+function person(x,i,flip){
+ const c=CLO[i%CLO.length],h=HAIR[i%HAIR.length];
+ return `<g transform="translate(${x} 0)${flip?' scale(-1 1)':''}"><rect x="-26" y="112" width="52" height="74" rx="20" fill="${c}"/><rect x="-18" y="174" width="14" height="22" rx="6" fill="#2b2b2b"/><rect x="4" y="174" width="14" height="22" rx="6" fill="#2b2b2b"/><circle cx="0" cy="88" r="26" fill="#f6cfae"/><path d="M-26 86q2-30 26-30t26 28q-14-12-26-8q-12-6-26 10z" fill="${h}"/><circle cx="-9" cy="92" r="3" fill="#222"/><circle cx="9" cy="92" r="3" fill="#222"/><path d="M-7 103q7 5 14 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+}
+const P={
+ book:`<rect x="-26" y="-18" width="52" height="36" rx="4" fill="#1d4e6b"/><rect x="-22" y="-14" width="44" height="28" rx="2" fill="#fff"/><line x1="0" y1="-14" x2="0" y2="14" stroke="#1d4e6b" stroke-width="3"/>`,
+ bag:`<rect x="-24" y="-14" width="48" height="36" rx="6" fill="#d23a1e"/><path d="M-10 -14v-8h20v8" stroke="#333" stroke-width="4" fill="none"/>`,
+ rain:`<path d="M-34 0q34-40 68 0z" fill="#d23a1e"/><line x1="0" y1="0" x2="0" y2="30" stroke="#333" stroke-width="4"/><g stroke="#5aa9d6" stroke-width="3"><line x1="-30" y1="-30" x2="-34" y2="-20"/><line x1="10" y1="-36" x2="6" y2="-26"/><line x1="34" y1="-24" x2="30" y2="-14"/></g>`,
+ clock:`<circle r="26" fill="#fff" stroke="#333" stroke-width="4"/><line x1="0" y1="0" x2="0" y2="-16" stroke="#333" stroke-width="4"/><line x1="0" y1="0" x2="12" y2="6" stroke="#d23a1e" stroke-width="4"/>`,
+ food:`<path d="M-30 -4h60q-4 30-30 30t-30-30z" fill="#f2b33d"/><path d="M-20 -6q20-22 40 0" fill="#fff"/><line x1="10" y1="-30" x2="24" y2="-6" stroke="#6b3e1f" stroke-width="3"/><line x1="18" y1="-32" x2="28" y2="-8" stroke="#6b3e1f" stroke-width="3"/>`,
+ train:`<rect x="-36" y="-22" width="72" height="42" rx="10" fill="#3d8b5a"/><rect x="-28" y="-14" width="18" height="14" rx="3" fill="#dff"/><rect x="-6" y="-14" width="18" height="14" rx="3" fill="#dff"/><circle cx="-20" cy="22" r="6" fill="#333"/><circle cx="20" cy="22" r="6" fill="#333"/>`,
+ phone:`<rect x="-14" y="-26" width="28" height="52" rx="6" fill="#333"/><rect x="-10" y="-20" width="20" height="36" rx="2" fill="#9fd3f0"/>`,
+ gift:`<rect x="-24" y="-12" width="48" height="36" rx="4" fill="#d23a1e"/><rect x="-28" y="-20" width="56" height="12" rx="3" fill="#e65a3e"/><rect x="-4" y="-20" width="8" height="44" fill="#f2b33d"/><path d="M0 -20q-18-18-18-4zM0 -20q18-18 18-4z" fill="#f2b33d"/>`,
+ letter:`<rect x="-28" y="-18" width="56" height="38" rx="4" fill="#fff" stroke="#333" stroke-width="3"/><path d="M-28 -18l28 22 28-22" stroke="#333" stroke-width="3" fill="none"/>`,
+ house:`<path d="M-30 -2l30-26 30 26z" fill="#d23a1e"/><rect x="-24" y="-2" width="48" height="32" fill="#f2b33d"/><rect x="-6" y="10" width="12" height="20" fill="#6b3e1f"/>`,
+ money:`<circle cx="-10" r="18" fill="#f2b33d" stroke="#b9831d" stroke-width="3"/><circle cx="14" cy="8" r="16" fill="#f2b33d" stroke="#b9831d" stroke-width="3"/><text x="-10" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#7a5410">円</text>`,
+ car:`<rect x="-38" y="-6" width="76" height="26" rx="10" fill="#1d4e6b"/><path d="M-22 -6l8-16h28l8 16z" fill="#1d4e6b"/><circle cx="-22" cy="22" r="7" fill="#333"/><circle cx="22" cy="22" r="7" fill="#333"/>`,
+ tree:`<rect x="-5" y="0" width="10" height="28" fill="#6b3e1f"/><circle cy="-12" r="24" fill="#f4a7b9"/><circle cx="-16" cy="-2" r="12" fill="#f7bccb"/><circle cx="16" cy="-4" r="12" fill="#f7bccb"/>`,
+ pc:`<rect x="-30" y="-24" width="60" height="38" rx="4" fill="#333"/><rect x="-26" y="-20" width="52" height="30" fill="#9fd3f0"/><rect x="-36" y="16" width="72" height="8" rx="3" fill="#777"/>`,
+ ball:`<circle r="24" fill="#fff" stroke="#333" stroke-width="3"/><path d="M0 -10l10 7-4 12h-12l-4-12z" fill="#333"/>`,
+ note:`<path d="M-10 18v-40l26-6v40" stroke="#333" stroke-width="4" fill="none"/><ellipse cx="-16" cy="18" rx="9" ry="7" fill="#333"/><ellipse cx="10" cy="12" rx="9" ry="7" fill="#333"/>`,
+ key:`<circle cx="-14" r="12" fill="none" stroke="#f2b33d" stroke-width="6"/><path d="M-2 0h34v10M22 0v8" stroke="#f2b33d" stroke-width="6" fill="none"/>`,
+ map:`<path d="M-34 -20l22 6 24-6 22 6v40l-22-6-24 6-22-6z" fill="#cfe8c4" stroke="#3d8b5a" stroke-width="3"/><circle cx="6" cy="0" r="6" fill="#d23a1e"/>`,
+ cup:`<path d="M-20 -14h36l-4 36h-28z" fill="#fff" stroke="#333" stroke-width="3"/><path d="M16 -6q14 0 10 14q-4 8-12 6" stroke="#333" stroke-width="3" fill="none"/><path d="M-8 -22q4-8 0-14M4 -22q4-8 0-14" stroke="#aaa" stroke-width="3" fill="none"/>`,
+ sun:`<circle r="18" fill="#f2b33d"/><g stroke="#f2b33d" stroke-width="4" stroke-linecap="round"><line y1="-26" y2="-34"/><line y1="26" y2="34"/><line x1="-26" x2="-34"/><line x1="26" x2="34"/></g>`
+};
+function wrap(s){const out=[];let cur='';for(const ch of [...s]){cur+=ch;if((cur.length>=11&&/[、。！？」]|[をにでがはとへもの]/.test(ch))||cur.length>=19){out.push(cur);cur=''}}if(cur)out.push(cur);
+ const m=[];for(const l of out){if(m.length&&m[m.length-1].length+l.length<=19)m[m.length-1]+=l;else m.push(l)}return m;}
+function scene(p,seed){
+ const bg=BG[seed%BG.length];
+ const all=wrap(p.ex[0][0]),lines=all.slice(0,3);if(all.length>3)lines[2]+='…';
+ const fs=lines.some(l=>l.length>18)?14:16;
+ const bh=22+lines.length*22;
+ const t=lines.map((l,i)=>`<text x="180" y="${30+i*22}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1c1a18">${l}</text>`).join('');
+ const reply=p.ex[0][2]?`<rect x="196" y="${bh+16}" width="150" height="34" rx="12" fill="#fff"/><text x="271" y="${bh+39}" text-anchor="middle" font-size="14" font-weight="700" fill="#d23a1e">${p.ex[0][2]}</text>`:'';
+ return `<svg viewBox="0 0 360 230" role="img" aria-label="Tranh minh hoạ: ${p.ex[0][1]}"><rect width="360" height="230" fill="${bg}"/><rect y="196" width="360" height="34" fill="#000" opacity=".07"/>${person(70,seed)}${person(290,seed+3,true)}<g transform="translate(180 ${p.k==='sun'||p.k==='rain'?140:165})">${P[p.k]||P.book}</g><rect x="10" y="6" width="340" height="${bh}" rx="14" fill="#fff"/><path d="M80 ${bh+4}l-4 16 18-16z" fill="#fff"/>${t}${reply}</svg>`;
+}
+const esc=s=>s;
+function nums(){
+ const mk=(a,b)=>{let h='';for(let i=a;i<=b;i++)h+=`<a href="#bai-${i}" id="nav${i}" class="${done.has(i)?'done':''}" aria-label="Bài ${i}">${i}</a>`;return h};
+ document.getElementById('n1').innerHTML=mk(1,25);document.getElementById('n2').innerHTML=mk(26,50);
+ document.getElementById('prog').textContent=done.size;
+}
+function home(){
+ view.innerHTML=`<section class="home"><h2>Chọn một bài để học</h2><p class="lead">Mỗi bài gồm các mẫu ngữ pháp chính, cách chia, giải thích bằng tiếng Việt, câu ví dụ và tranh minh hoạ tình huống hội thoại. Bấm “Đã học bài này” để đánh dấu tiến độ.</p><div class="cards">${L.map(x=>`<a href="#bai-${x.n}" class="${done.has(x.n)?'done':''}"><b>${x.n}</b><span>${x.t}</span><small>${x.p.map(p=>p.g).join(' · ')}</small></a>`).join('')}</div><p class="note">Nội dung tóm tắt theo giáo trình みんなの日本語 初級Ⅰ・Ⅱ (bản 2). Ví dụ và tranh do tự soạn: nên đối chiếu thêm với sách.</p></section>`;
+}
+function lesson(n){
+ const x=byN[n];if(!x){home();return}
+ const on=done.has(n);
+ view.innerHTML=`<article class="lesson"><div class="top"><div><small>第${n}課 · ${n<=25?'Sơ cấp Ⅰ':'Sơ cấp Ⅱ'}</small><h2>Bài ${n}: ${x.t}</h2></div><button class="mark" id="mk" aria-pressed="${on}">${on?'✓ Đã học':'Đã học bài này'}</button></div>
+ <nav class="toc">${x.p.map((p,i)=>`<a href="#bai-${n}" data-go="p${i}">${i+1}. ${p.g}</a>`).join('')}</nav>
+ ${x.p.map((p,i)=>`<section class="pat" id="p${i}">${scene(p,n+i)}<div><h3>${i+1}. ${p.g}</h3><p class="m">${p.m}</p>${p.f?`<div class="f"><span>Cách tạo</span>${p.f}</div>`:''}<p class="d">${p.d}</p><ul class="ex">${p.ex.map(e=>`<li><span class="jp">${e[0]}${e[2]?' …'+e[2]:''}</span><span class="vi">${e[1]}</span></li>`).join('')}</ul>${p.tip?`<div class="tip">💡 ${p.tip}</div>`:''}</div></section>`).join('')}
+ <div class="pn">${n>1?`<a href="#bai-${n-1}">← Bài ${n-1}</a>`:'<span></span>'}${n<50?`<a href="#bai-${n+1}">Bài ${n+1} →</a>`:''}</div></article>`;
+}
+function route(){
+ const m=location.hash.match(/^#bai-(\d+)$/);const n=m?+m[1]:0;
+ document.querySelectorAll('.nums a').forEach(a=>a.classList.toggle('on',a.id==='nav'+n));
+ n?lesson(n):home();window.scrollTo(0,0);
+}
+view.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth'});return}
+ const b=e.target.closest('#mk');if(!b)return;
+ const n=+location.hash.slice(5);if(done.has(n))done.delete(n);else done.add(n);save();
+ const on=done.has(n);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Đã học':'Đã học bài này';
+ nums();document.getElementById('nav'+n).classList.add('on');
+});
+addEventListener('hashchange',route);
+nums();route();
+}
+</script>
+</body>
+</html>

@@ -46,6 +46,7 @@ const LEVELS = [
     { id: 'ngu-phap', name: 'Ngữ pháp',  dir: 'n5-n4/ngu-phap' },
     { id: 'luyen-noi', name: 'Luyện nói', dir: 'n5-n4/luyen-noi' },
     { id: 'doc-n5', name: 'Đọc N5', dir: 'n5-n4/doc-n5' },
+    { id: 'nghe-n5', name: 'Nghe N5', dir: 'n5-n4/nghe-n5' },
     { id: 'doc-n4', name: 'Đọc N4', dir: 'n5-n4/doc-n4' }
   ]},
   { name: 'N3', tabs: [
@@ -74,7 +75,7 @@ function syncAddress() {
 function createFrame(tab, inner) {
   const f = document.createElement('iframe');
   f.title = tab.name;
-  f.allow = 'autoplay';
+  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
   f.src = tab.dir + '/' + (inner ? '#' + inner : '');
   f.onload = () => { try {
     const w = f.contentWindow;
@@ -90,6 +91,7 @@ function createFrame(tab, inner) {
 function silence(id) {
   if (media[id]) media[id].pause();
   try { frames[id].contentWindow.speechSynthesis.cancel() } catch (e) {}
+  try { frames[id].contentWindow.pauseAll() } catch (e) {}   // video YouTube ở tab Nghe
 }
 
 function show() {

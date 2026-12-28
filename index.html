@@ -38,20 +38,18 @@ iframe[hidden]{display:block;visibility:hidden}
 <main id="main"></main>
 
 <script>
-/* Các trang gốc được nhúng trực tiếp: sửa trang gốc là trang này tự cập nhật theo.
+/* Mỗi tab mở trang index.html trong thư mục "dir" của chính repo này.
    Muốn thêm trình độ (ví dụ N2): thêm một mục vào LEVELS, id của tab không được trùng nhau. */
 const LEVELS = [
   { name: 'N5-N4', tabs: [
-    { id: 'tu-vung',  name: 'Từ vựng',   repo: 'minna-tu-vung-26-50' },
-    { id: 'ngu-phap', name: 'Ngữ pháp',  repo: 'minna-ngu-phap-1-50' },
-    { id: 'luyen-noi', name: 'Luyện nói', repo: 'luyen-noi-viet-nhat' }
+    { id: 'tu-vung',  name: 'Từ vựng',   dir: 'n5-n4/tu-vung' },
+    { id: 'ngu-phap', name: 'Ngữ pháp',  dir: 'n5-n4/ngu-phap' },
+    { id: 'luyen-noi', name: 'Luyện nói', dir: 'n5-n4/luyen-noi' }
   ]},
   { name: 'N3', tabs: [
-    { id: 'n3-tu-vung', name: 'Từ vựng', repo: 'tu-vung-n3' }
+    { id: 'n3-tu-vung', name: 'Từ vựng', dir: 'n3/tu-vung' }
   ]}
 ];
-// ?local: dùng các thư mục cạnh bên khi chạy thử trên máy
-const BASE = /\.github\.io$/.test(location.hostname) || location.search === '?local' ? '../' : 'https://laitieubinh.github.io/';
 const $ = id => document.getElementById(id);
 const all = LEVELS.flatMap(l => l.tabs.map(t => ({ ...t, level: l })));
 const frames = {}, media = {};
@@ -75,7 +73,7 @@ function createFrame(tab, inner) {
   const f = document.createElement('iframe');
   f.title = tab.name;
   f.allow = 'autoplay';
-  f.src = BASE + tab.repo + '/' + (inner ? '#' + inner : '');
+  f.src = tab.dir + '/' + (inner ? '#' + inner : '');
   f.onload = () => { try {
     const w = f.contentWindow;
     w.addEventListener('hashchange', () => { if (current.id === tab.id) syncAddress() });

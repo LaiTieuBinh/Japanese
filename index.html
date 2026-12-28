@@ -19,12 +19,12 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .levels{flex:none;display:flex;gap:6px;background:var(--indigo);padding:8px 14px 0}
 .levels a{color:#d6dbf5;font-weight:800;padding:8px 20px;min-height:42px;border-radius:12px 12px 0 0}
 .levels a[aria-current]{background:var(--card);color:var(--ink)}
-/* Hàng 2: ba tab nhỏ */
-.tabs{flex:none;display:flex;gap:4px;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px}
+/* Hàng 2: các tab nhỏ, tự cuộn ngang nếu không vừa */
+.tabs{flex:none;display:flex;gap:4px;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px;overflow-x:auto;scrollbar-width:none}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
-@media(max-width:520px){.tabs{padding:0}.tabs a{flex:1;padding:0 6px}}
+@media(max-width:520px){.tabs{padding:0;gap:0}.tabs a{flex:1 0 auto;padding:0 6px;font-size:14px}}
 /* Nội dung */
 main{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -45,7 +45,8 @@ const LEVELS = [
     { id: 'tu-vung',  name: 'Từ vựng',   dir: 'n5-n4/tu-vung' },
     { id: 'ngu-phap', name: 'Ngữ pháp',  dir: 'n5-n4/ngu-phap' },
     { id: 'luyen-noi', name: 'Luyện nói', dir: 'n5-n4/luyen-noi' },
-    { id: 'doc-n5', name: 'Đọc N5', dir: 'n5-n4/doc-n5' }
+    { id: 'doc-n5', name: 'Đọc N5', dir: 'n5-n4/doc-n5' },
+    { id: 'doc-n4', name: 'Đọc N4', dir: 'n5-n4/doc-n4' }
   ]},
   { name: 'N3', tabs: [
     { id: 'n3-tu-vung', name: 'Từ vựng', dir: 'n3/tu-vung' }
@@ -103,8 +104,16 @@ function show() {
 
   $('levels').innerHTML = LEVELS.map(l => `<a href="#${l.last || l.tabs[0].id}"${l === tab.level ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
   $('tabs').innerHTML = tab.level.tabs.map(t => `<a href="#${t.id}"${t.id === tab.id ? ' aria-current="page"' : ''}>${t.name}</a>`).join('');
+  centerTab();
   document.title = tab.name + ' · Tiếng Nhật ' + tab.level.name;
 }
+/* Cuộn hàng tab để tab đang mở luôn hiện đủ */
+function centerTab() {
+  const on = $('tabs').querySelector('[aria-current]');
+  if (on) $('tabs').scrollLeft = on.offsetLeft - ($('tabs').clientWidth - on.offsetWidth) / 2;
+}
+addEventListener('resize', centerTab);
+document.fonts.addEventListener('loadingdone', centerTab);   // phông tải xong làm đổi độ rộng chữ
 addEventListener('hashchange', show);
 show();
 </script>

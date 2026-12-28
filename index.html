@@ -182,7 +182,16 @@ lessons.innerHTML=Array.from({length:50},(_,i)=>i+1).map(n=>`<button data-n="${n
 lessons.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)location.hash='b'+b.dataset.n+(st.mode==='card'?'':'-'+st.mode)};
 $('mCard').onclick=()=>{location.hash='b'+st.n};$('mGame').onclick=()=>{location.hash='b'+st.n+'-game'};$('mHide').onclick=()=>{location.hash='b'+st.n+'-hide'};
 function center(row,el){if(el)row.scrollTo({left:el.offsetLeft-row.clientWidth/2+el.offsetWidth/2,behavior:'smooth'})}
-let ac;const say=(t,b)=>{try{speechSynthesis.cancel();document.querySelectorAll('.play').forEach(x=>x.classList.remove('play'));const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.82;if(b){b.classList.add('play');u.onend=u.onerror=()=>b.classList.remove('play')}speechSynthesis.speak(u)}catch(e){b&&b.classList.remove('play')}};
+let ac;
+/* ---------- âm thanh: phát MP3 trong thẻ để Google Meet thu được tiếng ---------- */
+// Tên file = mã băm của câu cần đọc: audio/<mã>.mp3
+const sid=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const snd=new Audio();let sayNo=0;
+const hush=()=>{sayNo++;snd.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.play').forEach(x=>x.classList.remove('play'))};
+// Dự phòng khi thiếu file MP3: dùng giọng đọc của trình duyệt (Meet không thu được)
+const tts=(t,off)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.82;u.onend=u.onerror=off;speechSynthesis.speak(u)}catch(e){off()}};
+const say=(t,b)=>{hush();if(!t.trim())return;const no=sayNo,off=()=>{if(no===sayNo&&b)b.classList.remove('play')};if(b)b.classList.add('play');
+  snd.onended=off;snd.src='audio/'+sid(t)+'.mp3';snd.play().catch(()=>{if(no===sayNo)tts(t,off)})};
 const kn=w=>w.kana.replace(/～/g,'');
 async function route(){
   const m=location.hash.match(/^#b(\d+)-?(game|hide)?$/);let n=m?+m[1]:first;if(!AV[n])n=first;
@@ -213,7 +222,7 @@ function cards(){
   track.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b)});
 }
 function mark(i){if(i===cur)return;cur=i;[...sub.children].forEach((c,j)=>c.classList.toggle('on',j===i));center(sub,sub.children[i]);
-  $('count').innerHTML=(i+1)+' <small>/ '+W.length+'</small>';$('prev').disabled=i===0;$('next').disabled=i===W.length-1;try{speechSynthesis.cancel()}catch(e){}}
+  $('count').innerHTML=(i+1)+' <small>/ '+W.length+'</small>';$('prev').disabled=i===0;$('next').disabled=i===W.length-1;hush()}
 function go(i){i=Math.max(0,Math.min(W.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i)}
 sub.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!=null)go(+b.dataset.i);else if(b.dataset.f!=null)(st.mode==='hide'?loadH:loadF)(+b.dataset.f)});
 document.addEventListener('keydown',e=>{if($('meme').classList.contains('show')){if(e.key==='Escape')hideMeme();return}

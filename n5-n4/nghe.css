@@ -52,7 +52,7 @@ details.ask{margin-top:10px;font-size:15px}
 details summary{cursor:pointer;color:var(--accent);min-height:32px;display:flex;align-items:center;font-weight:500}
 details.ask p{padding:2px 0 4px;font-size:18px;line-height:2}
 .opts{display:grid;gap:8px;margin:12px 0}
-.opts.num{grid-template-columns:repeat(3,1fr)}
+.opts.num{grid-template-columns:repeat(var(--so,3),1fr)}
 .opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;position:relative}
 .opt span{font-size:18px;line-height:1.9}
 .opts.num .opt{justify-content:center}
@@ -104,3 +104,6 @@ details.ask p{padding:2px 0 4px;font-size:18px;line-height:2}
 .big .right,.big .pick,.big .add,.big .msg{display:none}
 .big .screen{position:relative;flex:1;aspect-ratio:auto;max-height:none;border-radius:0}
 .big .ctl{margin:0;padding:8px 14px;gap:4px 14px}
+
+/* Tab chưa có video nào: ẩn khung phát và các nút phát */
+.trong .screen,.trong .ctl,.trong .right .tabs{display:none}

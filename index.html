@@ -9,21 +9,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f0eb,#0d1126);--ink:light-dark(#1b1e30,#eef0fa);--mute:light-dark(#5f647a,#a7acc6);--line:light-dark(#dcd7cc,#2a3156);--card:light-dark(#fff,#181d3a);--indigo:#1f2a63;--red:#e2412f}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1126);--ink:light-dark(#1b1e30,#eef0fa);--mute:light-dark(#5f647a,#a7acc6);--line:light-dark(#d8e5f1,#2a3156);--card:light-dark(#fff,#181d3a);--sea:#2e8ccf;--red:#e2412f}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 'Be Vietnam Pro',system-ui,sans-serif}
 a{text-decoration:none;color:inherit}
 a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 /* Hàng 1: trình độ */
-.levels{flex:none;display:flex;gap:6px;background:var(--indigo);padding:8px 14px 0}
-.levels a{color:#d6dbf5;font-weight:800;padding:8px 20px;min-height:42px;border-radius:12px 12px 0 0}
+.levels{flex:none;display:flex;gap:6px;background:var(--sea);padding:8px 14px 0}
+.levels a{color:#fff;font-weight:800;padding:8px 20px;min-height:42px;border-radius:12px 12px 0 0}
 .levels a[aria-current]{background:var(--card);color:var(--ink)}
 /* Hàng 2: các tab nhỏ, tự cuộn ngang nếu không vừa */
 .tabs{flex:none;display:flex;gap:4px;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px;overflow-x:auto;scrollbar-width:none}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
 .tabs a:hover{color:var(--ink)}
-.tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--sea)}
 @media(max-width:520px){.tabs{padding:0;gap:0}.tabs a{flex:1 0 auto;padding:0 6px;font-size:14px}}
 /* Nội dung */
 main{flex:1;min-height:0;position:relative}

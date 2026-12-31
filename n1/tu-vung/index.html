@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JLPT Mondai 6 · N1</title>
+<meta name="description" content="Từ vựng JLPT N1: luyện cách dùng từ theo dạng 問題6 用法.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, studious, like a good Japanese workbook
+IDEA: a 練習帳 page — washi paper, indigo cover band, teacher's vermilion hanamaru and × marks
+PICTURE: indigo header with the current word brushed large + framed flat illustration (hidden until the eye button); question card below
+COLOUR and TYPE: 藍 indigo, washi cream, 朱 vermilion accent, green for correct; Yuji Syuku brush, Zen Old Mincho text, Zen Kaku Gothic UI
+LAYOUT: full-width indigo band, then one centred column: filters, question, buttons, 解説, navigation, number grid
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f5efe2,#0f1424);--paper:light-dark(#fffdf7,#182036);--ink:light-dark(#1b1d24,#ece6d8);
+--mute:light-dark(#6b665c,#9fa3b5);--line:light-dark(#e4dccb,#2c3552);
+--ai:light-dark(#1f3a68,#1a2c52);--ai2:light-dark(#2c4f8a,#3a5ca0);
+--shu:light-dark(#d1382b,#ff6a55);--shubg:light-dark(#fdebe6,#3a1f22);
+--ok:light-dark(#2e7d4f,#6fd49a);--okbg:light-dark(#e7f3ea,#163325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 20% 10%,light-dark(#fff8,#fff1) 0 1px,transparent 1.5px),radial-gradient(circle at 70% 60%,light-dark(#c9b99a22,#fff1) 0 1px,transparent 1.5px);background-size:23px 23px,37px 37px}
+.hero{background:linear-gradient(160deg,var(--ai2),var(--ai));color:#f7f2e6;padding:clamp(26px,5vw,52px) max(5vw,16px) clamp(56px,7vw,84px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:var(--bg);clip-path:polygon(0 100%,0 40%,8% 70%,17% 30%,28% 65%,40% 25%,52% 60%,63% 20%,75% 55%,86% 30%,100% 60%,100% 100%)}
+.hero::before{content:"語";position:absolute;right:-2vw;top:-4vw;font:clamp(180px,30vw,320px)/1 "Yuji Syuku",serif;color:#ffffff0d;pointer-events:none}
+.wrap{max-width:820px;margin:0 auto;position:relative}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font-size:13px;padding:3px 12px;border:1px solid #ffffff55;border-radius:99px;color:#f7f2e6e6;white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,4vw,36px)}
+.big{font:clamp(44px,10vw,84px)/1.3 "Yuji Syuku",serif;margin:0;letter-spacing:.04em;text-wrap:balance}
+.big rt{font:500 clamp(13px,2.2vw,17px) "Zen Kaku Gothic New",sans-serif;letter-spacing:.18em;color:#f7f2e6cc}
+.meaning{font-size:17px;margin:4px 0 0;color:#f7f2e6e6;max-width:36ch}
+.side{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pic{position:relative;width:168px;height:168px;border:3px solid var(--shu);border-radius:16px;transform:rotate(-3deg);background:radial-gradient(circle at 50% 40%,#fffdf7 0 38%,#f1e6cf 78%);box-shadow:0 5px 0 #0003;overflow:hidden;font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:pop .35s ease-out}
+@keyframes pop{from{transform:rotate(-3deg) scale(.85);opacity:0}}
+.pic.off{background:repeating-linear-gradient(45deg,#f7f2e6 0 9px,#efe6d3 9px 18px);animation:none}
+.pm{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:78px;line-height:1;filter:drop-shadow(0 3px 2px #0002)}
+.pa{position:absolute;font-size:36px;line-height:1;filter:drop-shadow(0 2px 1px #0002)}
+.pa1{left:10px;top:9px;transform:rotate(-10deg)}.pa2{right:10px;bottom:36px;transform:rotate(8deg)}
+.pc{position:absolute;left:0;right:0;bottom:0;padding:5px 6px;background:var(--shu);color:#fff;font:700 13px/1.3 "Zen Kaku Gothic New",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{position:absolute;top:0;left:0;width:100%;height:calc(100% - 25px);display:block}
+.pic:has(.art){background:#f6efe0}
+.pq{display:grid;place-items:center;height:100%;font:64px/1 "Yuji Syuku",serif;color:var(--shu)}
+.eye{min-height:40px;height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;background:#ffffff1a;color:#f7f2e6;border:1.5px solid #ffffff66;font:500 14px "Zen Kaku Gothic New",sans-serif;box-shadow:none;white-space:nowrap}
+.eye:hover{background:#ffffff2e}.eye[aria-pressed=true]{background:#f7f2e6;color:var(--ai)}
+.eye svg{width:20px;height:20px}
+.tag{display:inline-block;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:5px 10px;margin:0 8px 4px 0;border-radius:99px;background:var(--shu);color:#fff;vertical-align:middle}
+.hint{font-style:italic;opacity:.75}
+main{padding:0 max(5vw,16px) 56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3.5vw,34px);margin-top:-36px;position:relative;box-shadow:0 10px 30px -18px #1f3a6866,0 1px 0 var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 0 16px;scrollbar-width:thin}
+.tab{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer;box-shadow:none}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.crumbs{align-items:center}
+.lbtn{min-height:44px;padding:0 14px 0 18px;display:inline-flex;align-items:center;gap:10px;max-width:100%;background:#f7f2e6;color:#1f3a68;border-color:#f7f2e6;font-size:16px;text-align:left}
+.lbtn span{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbtn b{white-space:nowrap}
+.lbtn svg{flex:none;width:18px;height:18px;transition:transform .2s}.lbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.lmenu{position:absolute;z-index:20;width:min(380px,calc(100vw - 32px));max-height:min(420px,70vh);overflow-y:auto;padding:8px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px #0007}
+.lmenu[hidden]{display:none}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;min-height:56px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left}
+.li:hover,.li:focus-visible{background:light-dark(#eef2fa,#1e2946)}
+.li[aria-selected=true]{background:var(--ai2);color:#fff}
+.li small{grid-column:1;font-weight:500;font-size:14px;opacity:.8}.li i{grid-row:1/3;grid-column:2;font:500 14px "Zen Kaku Gothic New",sans-serif;opacity:.85;white-space:nowrap}
+.tab small{opacity:.7;margin-left:4px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.instr{font:700 16px/1.7 "Zen Old Mincho",serif;margin:0;flex:1 1 380px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:44px}
+.toggle input{appearance:none;width:40px;height:24px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--paper);box-shadow:0 1px 2px #0004;transition:transform .2s}
+.toggle input:checked{background:var(--ai2)}.toggle input:checked::after{transform:translateX(16px)}
+.toggle input:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+.qh{display:flex;align-items:center;gap:14px;margin:6px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.num{background:var(--ink);color:var(--paper);min-width:52px;padding:2px 12px;text-align:center;font:700 20px "Zen Old Mincho",serif;border-radius:4px}
+.word{font:900 24px "Zen Old Mincho",serif;letter-spacing:.05em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font:400 17.5px/2.1 "Zen Old Mincho",serif;background:var(--paper);transition:border-color .15s,background .15s,transform .15s;position:relative}
+.opt:hover{border-color:var(--ai2);transform:translateY(-1px)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.n{flex:none;width:34px;height:34px;margin-top:4px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 16px/1 "Zen Kaku Gothic New",sans-serif;position:relative;transition:background .15s,color .15s}
+.opt.sel{border-color:var(--ai2);background:light-dark(#eef2fa,#1e2946)}
+.opt.sel .n{background:var(--ai2);border-color:var(--ai2);color:#fff}
+.opt:has(input:focus-visible){outline:3px solid var(--shu);outline-offset:2px}
+.opt u{text-decoration-thickness:1.5px;text-underline-offset:6px;font-weight:700}
+.opt rt{font:500 10px "Zen Kaku Gothic New",sans-serif;color:var(--mute)}
+body.nofuri .opt rt{visibility:hidden}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--shu);background:var(--shubg)}
+.opt.right .n{background:transparent;color:var(--ok);border-color:var(--ok)}
+.opt.wrong .n{background:transparent;color:var(--shu);border-color:var(--shu)}
+.mark{position:absolute;left:-12px;top:-10px;width:58px;height:58px;pointer-events:none;overflow:visible}
+.mark path{fill:none;stroke:var(--shu);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:draw .55s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stamp{margin-left:auto;flex:none;align-self:center;font:16px/1 "Yuji Syuku",serif;padding:6px 8px;border:2px solid currentColor;border-radius:4px;transform:rotate(-8deg);white-space:nowrap}
+.right .stamp{color:var(--shu)}.wrong .stamp{color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+button{font:700 16px "Zen Kaku Gothic New",sans-serif;min-height:46px;padding:0 22px;border-radius:99px;cursor:pointer;border:1.5px solid var(--ai2);transition:transform .12s,opacity .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+.test{background:var(--shu);color:#fff;border-color:var(--shu);box-shadow:0 3px 0 light-dark(#9e2318,#b8402f)}
+.check{background:var(--ai2);color:#fff;box-shadow:0 3px 0 var(--ai)}
+.test:disabled,.check:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.reset,.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ghost:disabled{opacity:.35;cursor:not-allowed}
+.verdict{font:700 17px "Zen Kaku Gothic New",sans-serif;margin-left:4px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--shu)}
+.exp{display:none;margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.exp.on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.exp h3{margin:0;padding:8px 16px;background:var(--ai);color:#f7f2e6;font:700 16px "Zen Old Mincho",serif;letter-spacing:.2em}
+.exp .body{padding:16px 18px;font-size:15.5px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 16px;background-size:100% 32px;background-clip:content-box;background-origin:padding-box}
+.exp .body *{line-height:32px;vertical-align:baseline}
+.exp p,.exp li{margin:0}.exp ul{margin:0;padding-left:1.1em}
+.exp .jp{font-family:"Zen Old Mincho",serif;font-weight:700;white-space:nowrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}
+.pos{color:var(--mute);font-size:15px;text-align:center;white-space:nowrap}.nav button{white-space:nowrap}
+.grid-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 10px}
+.grid-h h2{font:700 18px "Zen Old Mincho",serif;margin:0}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.g{min-height:44px;padding:0;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;box-shadow:none}
+.g.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.g.bad{background:var(--shubg);border-color:var(--shu);color:var(--shu)}
+.g.cur{outline:2.5px solid var(--ink);outline-offset:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin-top:22px}
+.keys{font-size:13px;color:var(--mute);margin-top:10px}
+kbd{font:600 12px "Zen Kaku Gothic New",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--paper)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mark path{stroke-dashoffset:0}}
+@media(max-width:600px){.opt{font-size:16px;padding:10px 10px;gap:10px}.n{width:30px;height:30px}.mark{width:50px;height:50px;left:-10px;top:-8px}.stamp{font-size:14px}.pic{width:124px;height:124px}.pm{font-size:56px}.pa{font-size:26px}.pa1{left:7px;top:6px}.pa2{right:7px;bottom:28px}.pc{font-size:10.5px;padding:4px}.art{height:calc(100% - 21px)}.pq{font-size:46px}.eye span{display:none}.eye{padding:0 10px}.top{align-items:flex-start}.keys{display:none}.nav button{padding:0 14px}}
+.wordrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.spk{flex:none;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;color:#f7f2e6;border:1.5px solid #ffffff66;box-shadow:none;cursor:pointer}
+.spk:hover{background:#ffffff2e}.spk.on{background:#f7f2e6;color:var(--ai);animation:pulse .9s ease-in-out infinite}
+.spk svg{width:24px;height:24px}.spk[hidden]{display:none}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media(max-width:600px){.spk{width:42px;height:42px;min-height:42px}.spk svg{width:21px;height:21px}}
+.en{display:block;margin-top:4px;font:italic 400 15.5px/1.45 system-ui,"Segoe UI",sans-serif;color:#f7f2e6c4;letter-spacing:.01em}
+.en::before{content:"EN ";font:700 11px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.06em;padding:2px 5px;margin-right:6px;border:1px solid #ffffff55;border-radius:4px;vertical-align:2px}
+.en2{font-style:italic;color:var(--mute)}
+.hv{margin:2px 0 6px;font:700 15px/1.3 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.16em;color:#f6c9a8}
+.hv:empty{display:none}
+.hv::before{content:"Hán Việt ";font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.06em;padding:2px 6px;margin-right:8px;border:1px solid #f6c9a877;border-radius:4px;vertical-align:2px;color:#f6c9a8cc}
+@media(max-width:600px){.hv{font-size:13px;letter-spacing:.1em}}
+@media(max-width:600px){.big.long{font-size:clamp(28px,8.4vw,40px)}}
+@media(max-width:600px){.big.xlong{font-size:clamp(20px,6.6vw,34px)}.big.xlong rt{font-size:11px;letter-spacing:.06em}}
+@media(max-width:600px){.exp p .jp{white-space:normal}}
+/* Màu xanh-trắng như tab Từ vựng N5-N4 */
+:root{--bg:light-dark(#fff,#0d1126);--paper:light-dark(#fff,#181d3a);--ink:light-dark(#1b1e30,#eef0fa);--mute:light-dark(#5f647a,#a7acc6);--line:light-dark(#cbd9e6,#2a3156);--ai:#2777b3;--ai2:light-dark(#1f74b8,#4a9ad6)}
+body{background-image:none}
+.hero{background:#2e8ccf;color:#fff}.hero::before,.hero::after{content:none}
+.chip,.meaning,.big rt,.en,.hv,.hv::before{color:#fff}.hv::before{border-color:#ffffff77}
+.pic{border-color:#fff}.pc,.tag{background:#16507f}.pic,.pic:has(.art){background:#fff}
+.pic.off{background:repeating-linear-gradient(45deg,#fff 0 9px,#e3eff9 9px 18px)}.pq{color:#1f74b8}
+.test{background:#1f74b8;border-color:#1f74b8;box-shadow:0 3px 0 #16507f}
+.check{background:transparent;color:var(--ai2);box-shadow:none}
+.etitle,.none{display:none}
+.empty .etitle{display:block;margin:0;font-size:28px}
+.empty .none{display:block;margin:48px 20px;text-align:center;font-size:17px;color:var(--mute)}
+.empty .hero{padding-block:22px}
+.empty main,.empty .crumbs,.empty .top{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1 class="etitle">Từ vựng N1</h1>
+    <div class="crumbs"><button class="lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lmenu"></button><span class="chip">問題6 用法</span><span class="chip" id="hsec"></span><span class="chip" id="hpos"></span></div>
+    <div class="top">
+      <div>
+        <div class="wordrow"><h1 class="big" id="hword"></h1><button class="spk" id="spk" aria-label="Nghe phát âm" title="Nghe phát âm (phím P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button></div>
+        <p class="hv" id="hhv" lang="vi"></p>
+        <p class="meaning" id="hmean"></p>
+      </div>
+      <div class="side"><div class="pic off" id="hpic" role="img" aria-label="Hình minh họa"></div><button class="eye" id="eye" aria-pressed="false"></button></div>
+    </div>
+  </div>
+</header>
+<div class="lmenu" id="lmenu" role="listbox" aria-label="Chọn bài" hidden></div>
+<p class="none">Chưa có bài nào. Các bài từ vựng N1 sẽ hiện ở đây.</p>
+<main>
+  <div class="wrap">
+    <section class="card">
+      <div class="tabs" id="tabs" role="toolbar" aria-label="Chọn nhóm từ"></div>
+      <div class="tools">
+        <p class="instr">問題６　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。</p>
+        <label class="toggle"><input type="checkbox" id="furi" checked> Furigana</label>
+      </div>
+      <div id="q"></div>
+      <div class="nav">
+        <button class="ghost" id="prev">← Trước</button>
+        <span class="pos" id="pos"></span>
+        <button class="ghost" id="next">Sau →</button>
+      </div>
+      <p class="keys">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>Enter</kbd> kiểm tra · <kbd>←</kbd> <kbd>→</kbd> chuyển câu · <kbd>P</kbd> nghe phát âm</p>
+    </section>
+    <div class="grid-h">
+      <h2>Danh sách câu hỏi</h2>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Đã làm đúng</span><span><i style="background:var(--shu)"></i>Có chọn sai / đã xem đáp án</span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="foot"><span id="score"></span><button class="reset" id="resetAll">Làm lại tất cả</button></div>
+  </div>
+</main>
+<script>
+trang:{
+const T=(s,w,r,m,a,o)=>({s,w,r,m,a,o});
+const X={};
+const IMG={};
+const Q=[
+];
+let SHOW=false;
+if(!Q.length){document.body.classList.add('empty');break trang}
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+const SECS=[...new Set(Q.map(q=>q.s))];
+const CIRCLE='<svg class="mark" viewBox="0 0 60 60" aria-hidden="true"><path d="M46 14C38 5 18 6 10 20S12 52 32 53 56 36 50 20 34 6 26 9"/></svg>';
+const CROSS='<svg class="mark" viewBox="0 0 60 60" aria-hidden="true"><path d="M14 14L46 46M46 14L14 46"/></svg>';
+const fmt=s=>s.replace(/([㐀-鿿々]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\[\[(.+?)\]\]/g,'<u>$1</u>');
+const note=s=>s.replace(/`([^`]+)`/g,'<span class="jp">$1</span>');
+const KEY='jlpt-m6-n1'; // không đổi khóa này, nếu đổi sẽ mất tiến độ đã lưu
+const BAI=[]; // [tên, chủ đề, từ, đến]
+const bai=i=>BAI.find(b=>i>=b[2]&&i<b[3])[0];
+const K=(o,q)=>o[q.s+'|'+q.w]||o[q.w]; // từ lặp lại có hình riêng
+let S={cur:0,f:'all',furi:true,st:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.st)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=i=>S.st[i]||(S.st[i]={t:[],ok:false,rev:false,pick:-1});
+const inB=i=>bai(i)===S.b;
+const list=()=>Q.map((_,i)=>i).filter(i=>inB(i)&&(S.f==='all'||Q[i].s===S.f));
+const cur=()=>BAI.find(b=>b[0]===S.b)||BAI[0];
+const doneN=(x,y)=>Q.slice(x,y).filter((_,k)=>S.st[x+k]&&S.st[x+k].ok).length;
+const $=id=>document.getElementById(id);
+
+const EN={};
+const HVW={};
+function tabs(){
+  $('tabs').innerHTML=[['all','Cả bài',Q.filter((_,i)=>inB(i)).length],...[...new Set(Q.filter((_,i)=>inB(i)).map(q=>q.s))].map(s=>[s,s,Q.filter((q,i)=>q.s===s&&inB(i)).length])]
+    .map(([k,l,n])=>`<button class="tab" data-f="${k}" aria-pressed="${S.f===k}">${l}<small>${n}</small></button>`).join('');
+}
+function lessons(){
+  const c=cur();
+  $('lbtn').innerHTML=`<b>${c[0]}</b>${c[1]?`<span>${c[1]}</span>`:''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+  $('lmenu').innerHTML=BAI.map(([b,t,x,y])=>`<button class="li" role="option" data-b="${b}" aria-selected="${S.b===b}">${b}<small>${t}</small><i>đúng ${doneN(x,y)} / ${y-x}</i></button>`).join('');
+}
+function menu(on,back){
+  const m=$('lmenu'),b=$('lbtn');
+  if(on){lessons();const r=b.getBoundingClientRect();m.hidden=false;m.style.top=r.bottom+scrollY+8+'px';m.style.left=Math.max(16,Math.min(r.left,document.documentElement.clientWidth-m.offsetWidth-16))+'px';(m.querySelector('[aria-selected=true]')||m.firstChild).focus({preventScroll:true})}
+  else{m.hidden=true;if(back)b.focus({preventScroll:true})}
+  b.setAttribute('aria-expanded',on);
+}
+function lesson(b){
+  if(b!==S.b){S.b=b;S.f='all';const L=list();if(!L.includes(S.cur)){S.cur=L.find(i=>!(S.st[i]&&(S.st[i].ok||S.st[i].rev)))??L[0];SHOW=false}}
+  menu(false,true);disarm();tabs();render();
+}
+function render(){
+  const c0=cur(),x0=c0[2],tot=c0[3]-x0;
+  const i=S.cur,q=Q[i],s=st(i),L=list(),p=L.indexOf(i),ans=q.a-1;
+  $('hhv').textContent=HVW[q.w]||'';$('hword').classList.toggle('long',!!q.r&&q.w.length>4);$('hword').classList.toggle('xlong',!!q.r&&q.w.length>6);const wm=q.w.match(/^(.+?)(（.+）)?$/);$('hword').innerHTML=(q.r?`<ruby>${wm[1]}<rt>${q.r}</rt></ruby>`:wm[1])+(wm[2]?`<span style="display:block;font-size:.4em;letter-spacing:0">${wm[2]}</span>`:'');
+  const x=K(X,q)||['','📖'];
+  $('hmean').innerHTML=SHOW?`${x[0]?`<span class="tag">${x[0]}</span>`:''}${q.m}${EN[q.w]?`<span class="en">${EN[q.w]}</span>`:''}`:'<span class="hint">Nghĩa đang ẩn · bấm 👁 để xem</span>';
+  $('hpic').innerHTML=SHOW?`${K(IMG,q)?`<svg class="art" viewBox="0 0 200 200" aria-hidden="true">${K(IMG,q)}</svg>`:`<span class="pm">${x[1]}</span>`}${x[4]?`<span class="pc">${x[4]}</span>`:''}`:'<span class="pq">？</span>';$('hpic').classList.toggle('off',!SHOW);$('hpic').setAttribute('aria-label',SHOW?'Hình minh họa':'Hình đang ẩn');
+  $('eye').setAttribute('aria-pressed',SHOW);$('eye').innerHTML=SHOW?EYE_OFF+'<span>Ẩn nghĩa</span>':EYE+'<span>Xem nghĩa</span>'; $('hsec').textContent=q.s; $('hpos').textContent=`Câu ${i-x0+1} / ${tot}`;
+  const opts=q.o.map((o,j)=>{
+    let c='opt',extra='',mk='';
+    const isRight=j===ans&&(s.ok||s.rev), isWrong=!isRight&&(s.t.includes(j)||(s.rev&&j===s.pick&&j!==ans));
+    if(isRight){c+=' right';mk=CIRCLE;extra='<span class="stamp">正解</span>'}
+    else if(isWrong){c+=' wrong';mk=CROSS;extra=`<span class="stamp">${s.t.includes(j)?'Sai':'Bạn chọn'}</span>`}
+    else if(j===s.pick&&!s.ok&&!s.rev)c+=' sel';
+    return `<li><label class="${c}"><input type="checkbox" data-o="${j}" ${j===s.pick?'checked':''} aria-label="Đáp án ${j+1}"><span class="n">${j+1}${mk}</span><span>${fmt(o[0])}</span>${extra}</label></li>`}).join('');
+  const done=s.ok||s.rev;
+  let v='',vc='';
+  if(s.ok){v='正解！ Chính xác!';vc='ok'}
+  else if(s.rev){v=s.pick<0?`Đáp án đúng là ${q.a}.`:'残念… Chưa đúng rồi.';vc='no'}
+  else if(s.t.length&&s.t.includes(s.pick)){v='残念… Chưa đúng, hãy chọn đáp án khác nhé.';vc='no'}
+  $('q').innerHTML=`
+  <div class="qh"><span class="num">${i-x0+1}</span><span class="word">${q.w}</span></div>
+  <ul class="opts">${opts}</ul>
+  <div class="bar">
+    <button class="test" id="bTest" ${done||s.pick<0||s.t.includes(s.pick)?'disabled':''}>Kiểm tra</button>
+    <button class="check" id="bShow" ${s.rev?'disabled':''}>Xem đáp án</button>
+    <button class="reset" id="bReset">Làm lại</button>
+    <span class="verdict ${vc}" aria-live="polite">${v}</span>
+  </div>
+  <div class="exp ${s.rev?'on':''}"><h3>解説</h3><div class="body">
+    <p><span class="jp">${q.w}${q.r?`（${q.r}）`:''}</span>${K(X,q)&&K(X,q)[0]?` <i>(${K(X,q)[0]})</i>`:''}: ${q.m}.${EN[q.w]?` <span class="en2">(${EN[q.w]})</span>`:''}</p>
+    <ul>${q.o.map((o,j)=>`<li><b>${j+1} ${j===ans?'đúng':'sai'}:</b> ${note(o[1])}</li>`).join('')}</ul>
+  </div></div>`;
+  $('pos').textContent=`${p+1} / ${L.length}`;
+  $('prev').disabled=p<=0; $('next').disabled=p>=L.length-1;
+  $('grid').innerHTML=L.map(k=>{const t=S.st[k];let c='g';if(t&&t.ok&&!t.t.length)c+=' ok';else if(t&&(t.t.length||t.rev))c+=' bad';else if(t&&t.ok)c+=' ok';if(k===i)c+=' cur';
+    return `<button class="${c}" data-i="${k}" aria-label="Câu ${k-x0+1}: ${Q[k].w}">${k-x0+1}</button>`}).join('');
+  const okN=doneN(x0,x0+tot), first=Q.slice(x0,x0+tot).filter((_,k)=>{const t=S.st[x0+k];return t&&t.ok&&!t.t.length}).length;
+  $('score').textContent=`Đã làm đúng ${okN} / ${tot} câu · đúng ngay lần đầu: ${first}`;
+  document.body.classList.toggle('nofuri',!S.furi); $('furi').checked=S.furi;
+  lessons();save();
+}
+function go(i){if(i!==S.cur)SHOW=false;S.cur=i;render();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function pick(j){const s=st(S.cur);if(s.ok||s.rev)return;s.pick=s.pick===j?-1:j;render()}
+function test(){const s=st(S.cur),ans=Q[S.cur].a-1;if(s.ok||s.rev||s.pick<0||s.t.includes(s.pick))return;
+  if(s.pick===ans)s.ok=true;else s.t.push(s.pick);render()}
+function show(){const s=st(S.cur);s.rev=true;render()}
+function reset(){S.st[S.cur]={t:[],ok:false,rev:false,pick:-1};render()}
+
+$('q').addEventListener('change',e=>{if(e.target.dataset.o!=null)pick(+e.target.dataset.o)});
+$('q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='bTest')test();else if(b.id==='bShow')show();else if(b.id==='bReset')reset()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.f=b.dataset.f;const L=list();if(!L.includes(S.cur)){S.cur=L[0];SHOW=false}tabs();render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)go(+b.dataset.i)});
+$('prev').addEventListener('click',()=>{const L=list(),p=L.indexOf(S.cur);if(p>0)go(L[p-1])});
+$('next').addEventListener('click',()=>{const L=list(),p=L.indexOf(S.cur);if(p<L.length-1)go(L[p+1])});
+$('eye').addEventListener('click',()=>{SHOW=!SHOW;render()});
+$('furi').addEventListener('change',e=>{S.furi=e.target.checked;render()});
+let armed=null;
+const rlabel=()=>'Làm lại '+S.b.toLowerCase();
+function disarm(){clearTimeout(armed);armed=null;$('resetAll').textContent=rlabel()}
+$('resetAll').addEventListener('click',()=>{
+  if(!armed){$('resetAll').textContent='Bấm lần nữa để xác nhận';armed=setTimeout(disarm,3000);return}
+  const c=cur();for(let i=c[2];i<c[3];i++)delete S.st[i];disarm();render()});
+$('lbtn').addEventListener('click',()=>menu($('lmenu').hidden,true));
+$('lmenu').addEventListener('click',e=>{const b=e.target.closest('.li');if(b)lesson(b.dataset.b)});
+$('lmenu').addEventListener('keydown',e=>{
+  e.stopPropagation();const o=[...$('lmenu').children],n=o.indexOf(document.activeElement);
+  if(e.key==='Escape')menu(false,true);
+  else if(e.key==='Tab')menu(false,true);
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();o[(n+(e.key==='ArrowDown'?1:-1)+o.length)%o.length].focus()}
+});
+document.addEventListener('pointerdown',e=>{if(!$('lmenu').hidden&&!e.target.closest('#lmenu,#lbtn'))menu(false)});
+addEventListener('resize',()=>{if(!$('lmenu').hidden)menu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button,.tab')&&e.key==='Enter')return;
+  if(['1','2','3','4'].includes(e.key))pick(+e.key-1);
+  else if(e.key==='Enter')test();
+  else if(e.key==='ArrowRight')$('next').click();
+  else if(e.key==='ArrowLeft')$('prev').click();
+});
+if(!Q[S.cur])S.cur=0;
+if(!BAI.some(b=>b[0]===S.b))S.b=bai(S.cur); // dữ liệu cũ chưa có bài, hoặc đang ở mục 'Tất cả bài' đã bỏ
+if(!list().includes(S.cur))S.f='all';
+if(!list().includes(S.cur))S.cur=list()[0];
+$('resetAll').textContent=rlabel();
+const SPK=$('spk');
+const sayWord=()=>{try{const q=Q[S.cur];const t=(q.r||q.w).replace(/（.*?）|\(.*?\)/g,'');const ss=window.speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;const v=ss.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;SPK.classList.add('on');u.onend=u.onerror=()=>SPK.classList.remove('on');ss.speak(u)}catch(e){SPK.classList.remove('on')}};
+if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')SPK.hidden=true;
+else{try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
+SPK.addEventListener('click',sayWord);
+document.addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!e.target.closest('input,textarea'))sayWord()});
+tabs();render();
+}
+</script>
+</body>
+</html>
